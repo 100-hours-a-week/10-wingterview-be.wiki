@@ -1,4 +1,4 @@
-# WingTerView(임시) Backend Wiki
+# WingTerView Backend Wiki
 
 ### [서비스 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/)  
 [Backend Repository](https://github.com/100-hours-a-week/10-team-matching-quiz-be/)
