@@ -144,3 +144,22 @@ deploy |
 | JaCoCo |  |  |
 | Java Test Fixtures |  |  |
 | SonarQube |  |  |
+
+## 인증 인가 흐름
+🟢 최초 로그인
+ FE → BE → Kakao
+ BE ← accessToken, refreshToken 저장
+ FE ← accessToken 전달
+
+🔵 API 요청
+ FE → /api/some-protected → Authorization: Bearer abc.def.ghi
+
+🔴 만료
+ BE → Kakao: 401 (expired)
+ BE → FE: 401 Unauthorized
+
+🔁 재발급 요청
+ FE → /api/auth/refresh → refreshToken 포함
+ BE → Kakao 재요청 → 새로운 accessToken 발급
+ FE ← 새 accessToken
+ FE → 다시 원래 API 요청
